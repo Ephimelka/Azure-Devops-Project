@@ -1,0 +1,129 @@
+// ...existing code...
+apiVersion: v1
+kind: KTranslateConfig
+metadata:
+  name: ktw-edge-snmp-sample
+spec:
+  collectors:
+    - name: snmp-v2c-collector
+      type: snmp
+      targets:
+        - address: 192.0.2.10:161
+          community: public
+          version: v2c
+          polling_interval: 60s
+          timeout: 5s
+          oids:
+            - oid: 1.3.6.1.2.1.1.3.0
+              metric_name: sys_uptime
+              metric_type: gauge
+              description: System uptime
+            - oid: 1.3.6.1.2.1.2.2.1.10
+              metric_name: if_in_octets
+              metric_type: counter
+              labels:
+                ifIndex: "{ifIndex}"
+        - address: 192.0.2.11:161
+          community: private
+          version: v2c
+          polling_interval: 30s
+
+    - name: snmp-v3-collector
+      type: snmp
+      targets:
+        - address: 192.0.2.20:161
+          version: v3
+          user: authPrivUser
+          security_level: authPriv
+          polling_interval: 60s
+          oids:
+            - oid: 1.3.6.1.2.1.1.5.0
+              metric_name: sys_name
+              metric_type: gauge
+
+  credentials:
+    snmp_v3:
+      - name: authPrivUser
+        securityName: authPrivUser
+        authProtocol: SHA
+        authPassword: "changeMeAuth"
+        privProtocol: AES
+        privPassword: "changeMePriv"
+
+  prometheus:
+    enabled: true
+    listen_addr: 0.0.0.0:9272
+    metrics_path: /metrics
+
+  global:
+    default_polling_interval: 60s
+    default_timeout: 5s
+
+  labels:
+    environment: staging
+    site: ktw-edge
+```// filepath: c:\Users\Dell\Downloads\knaufproject\Azure-Devops-Project\ktw-egde-snmp.yaml
+// ...existing code...
+apiVersion: v1
+kind: KTranslateConfig
+metadata:
+  name: ktw-edge-snmp-sample
+spec:
+  collectors:
+    - name: snmp-v2c-collector
+      type: snmp
+      targets:
+        - address: 192.0.2.10:161
+          community: public
+          version: v2c
+          polling_interval: 60s
+          timeout: 5s
+          oids:
+            - oid: 1.3.6.1.2.1.1.3.0
+              metric_name: sys_uptime
+              metric_type: gauge
+              description: System uptime
+            - oid: 1.3.6.1.2.1.2.2.1.10
+              metric_name: if_in_octets
+              metric_type: counter
+              labels:
+                ifIndex: "{ifIndex}"
+        - address: 192.0.2.11:161
+          community: private
+          version: v2c
+          polling_interval: 30s
+
+    - name: snmp-v3-collector
+      type: snmp
+      targets:
+        - address: 192.0.2.20:161
+          version: v3
+          user: authPrivUser
+          security_level: authPriv
+          polling_interval: 60s
+          oids:
+            - oid: 1.3.6.1.2.1.1.5.0
+              metric_name: sys_name
+              metric_type: gauge
+
+  credentials:
+    snmp_v3:
+      - name: authPrivUser
+        securityName: authPrivUser
+        authProtocol: SHA
+        authPassword: "changeMeAuth"
+        privProtocol: AES
+        privPassword: "changeMePriv"
+
+  prometheus:
+    enabled: true
+    listen_addr: 0.0.0.0:9272
+    metrics_path: /metrics
+
+  global:
+    default_polling_interval: 60s
+    default_timeout: 5s
+
+  labels:
+    environment: staging
+    site: ktw-edge
